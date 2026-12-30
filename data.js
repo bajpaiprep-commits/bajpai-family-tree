@@ -18,7 +18,7 @@ window.BAJPAI_FAMILY_DATA = {
     ramashree: { id: "ramashree", label: "Ramashree Branch", shortLabel: "Ramashree", color: "#446a52" }
   },
 
-  // All individuals keyed by unique ID (handles duplicate names like Anand Bajpai & Keshav)
+  // All individuals keyed by unique ID
   people: [
     // ── GENERATION I ──────────────────────────────────────────────
     {
@@ -53,7 +53,7 @@ window.BAJPAI_FAMILY_DATA = {
       gender: "M",
       tag: "Younger",
       parentId: "ruda-ram",
-      childrenIds: ["lakshmi", "anand-gen3", "santu", "sushila"],
+      childrenIds: ["lakshmi", "santu", "sushila"],
       notes: "Younger son of RudaRam Bajpai."
     },
 
@@ -65,7 +65,7 @@ window.BAJPAI_FAMILY_DATA = {
       branch: "rauti-ram",
       gender: "M",
       parentId: "rauti-ram",
-      childrenIds: ["ramu", "satya-prakash", "suresh", "ved-prakash", "parmanand"]
+      childrenIds: ["badi-bua", "ramu", "satya-prakash", "suresh", "ved-prakash", "parmanand"]
     },
     {
       id: "jaya-devi",
@@ -99,31 +99,6 @@ window.BAJPAI_FAMILY_DATA = {
       childrenIds: ["dabbu", "rahul"]
     },
     {
-      id: "anand-gen3",
-      name: "Anand Bajpai",
-      generation: 3,
-      branch: "ramashree",
-      gender: "M",
-      role: "Father",
-      spouseId: "sudha-bajpai",
-      parentId: "ramashree",
-      childrenIds: ["srijan", "keshav-gen4", "nimisha"],
-      notes: "Son of Ramashree Bajpai; married to Sudha Bajpai."
-    },
-    {
-      id: "sudha-bajpai",
-      name: "Sudha Bajpai",
-      generation: 3,
-      branch: "ramashree",
-      gender: "F",
-      role: "Mother",
-      isSpouse: true,
-      spouseId: "anand-gen3",
-      parentId: null,
-      childrenIds: ["srijan", "keshav-gen4", "nimisha"],
-      notes: "Wife of Anand Bajpai (Ramashree branch)."
-    },
-    {
       id: "santu",
       name: "Santu",
       nickname: "Chacha",
@@ -148,15 +123,27 @@ window.BAJPAI_FAMILY_DATA = {
 
     // ── GENERATION IV — BRAHMA NAND CHILDREN ──────────────────────
     {
+      id: "badi-bua",
+      name: "Badi Bua",
+      isUnnamed: true,
+      generation: 4,
+      branch: "rauti-ram",
+      gender: "F",
+      tag: "Eldest",
+      parentId: "brahma-nand",
+      childrenIds: ["shivani", "badi-bua-son", "tushar"],
+      notes: "Eldest daughter of Brahma Nand Bajpai (given name not yet recorded)."
+    },
+    {
       id: "ramu",
-      name: "Ramu",
-      nicknameNote: "Nickname",
+      name: "Gyaan Prakash Bajpai",
+      nickname: "Ramu",
       generation: 4,
       branch: "rauti-ram",
       gender: "M",
       parentId: "brahma-nand",
       childrenIds: ["rohit", "sonu", "anshu"],
-      notes: "Eldest recorded under Brahma Nand Bajpai; known by nickname Ramu."
+      notes: "Known by nickname Ramu."
     },
     {
       id: "satya-prakash",
@@ -199,6 +186,42 @@ window.BAJPAI_FAMILY_DATA = {
     },
 
     // ── GENERATION V — BRAHMA NAND GRANDCHILDREN ──────────────────
+    {
+      id: "shivani",
+      name: "Shivani",
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      tag: "Eldest",
+      status: "Married",
+      parentId: "badi-bua",
+      childrenIds: [],
+      notes: "Eldest child of Badi Bua; married."
+    },
+    {
+      id: "badi-bua-son",
+      name: "Son",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "M",
+      status: "To be married",
+      parentId: "badi-bua",
+      childrenIds: [],
+      notes: "Son of Badi Bua (name not yet recorded; to be married)."
+    },
+    {
+      id: "tushar",
+      name: "Tushar",
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "M",
+      tag: "Youngest",
+      parentId: "badi-bua",
+      childrenIds: [],
+      notes: "Youngest child of Badi Bua."
+    },
+
     { id: "rohit", name: "Rohit", generation: 5, branch: "rauti-ram", gender: "M", parentId: "ramu", childrenIds: [] },
     { id: "sonu", name: "Sonu", generation: 5, branch: "rauti-ram", gender: "U", parentId: "ramu", childrenIds: [] },
     { id: "anshu", name: "Anshu", generation: 5, branch: "rauti-ram", gender: "U", parentId: "ramu", childrenIds: [] },
@@ -232,19 +255,34 @@ window.BAJPAI_FAMILY_DATA = {
     // ── GENERATION IV — JAYA DEVI CHILDREN (SILHUA, KHUTAR) ───────
     {
       id: "lmp",
-      name: "Name unrecorded",
-      nickname: "LMP",
+      name: "Lakhimu",
+      nickname: "Tau",
       location: "Lakhimpur Kheri",
-      isUnnamed: true,
       generation: 4,
       branch: "rauti-ram",
-      gender: "U",
+      gender: "M",
       parentId: "jaya-devi",
-      childrenIds: [],
-      notes: "Listed as 'Lmp' (Lakhimpur Kheri) in the handwritten record; given name not recorded yet."
+      childrenIds: ["lakhimu-namit", "lakhimu-deept", "lakhimu-preeti", "lakhimu-g1", "lakhimu-g2", "lakhimu-g3"],
+      notes: "Known as Lakhimu Tau (Lakhimpur Kheri). Listed as 'Lmp' in the handwritten record."
     },
-    { id: "anil", name: "Anil", generation: 4, branch: "rauti-ram", gender: "M", parentId: "jaya-devi", childrenIds: [] },
-    { id: "gappu", name: "Gappu", generation: 4, branch: "rauti-ram", gender: "M", parentId: "jaya-devi", childrenIds: [] },
+    {
+      id: "anil",
+      name: "Anil",
+      generation: 4,
+      branch: "rauti-ram",
+      gender: "M",
+      parentId: "jaya-devi",
+      childrenIds: ["anil-atul", "anil-daughter"]
+    },
+    {
+      id: "gappu",
+      name: "Gappu",
+      generation: 4,
+      branch: "rauti-ram",
+      gender: "M",
+      parentId: "jaya-devi",
+      childrenIds: ["gappu-g1", "gappu-g2", "gappu-g3"]
+    },
     {
       id: "ajay",
       name: "Ajay",
@@ -255,8 +293,24 @@ window.BAJPAI_FAMILY_DATA = {
       parentId: "jaya-devi",
       childrenIds: []
     },
-    { id: "ganesh", name: "Ganesh", generation: 4, branch: "rauti-ram", gender: "M", parentId: "jaya-devi", childrenIds: [] },
-    { id: "tarun", name: "Tarun", generation: 4, branch: "rauti-ram", gender: "M", parentId: "jaya-devi", childrenIds: [] },
+    {
+      id: "ganesh",
+      name: "Gynesh",
+      generation: 4,
+      branch: "rauti-ram",
+      gender: "M",
+      parentId: "jaya-devi",
+      childrenIds: ["gynesh-b1", "gynesh-b2", "gynesh-g1"]
+    },
+    {
+      id: "tarun",
+      name: "Tarun",
+      generation: 4,
+      branch: "rauti-ram",
+      gender: "M",
+      parentId: "jaya-devi",
+      childrenIds: ["tarun-g1", "tarun-g2", "tarun-g3"]
+    },
     { id: "pushpa", name: "Pushpa", generation: 4, branch: "rauti-ram", gender: "F", parentId: "jaya-devi", childrenIds: [] },
     {
       id: "kusum",
@@ -269,6 +323,164 @@ window.BAJPAI_FAMILY_DATA = {
       childrenIds: []
     },
 
+    // ── GENERATION V — JAYA DEVI GRANDCHILDREN ────────────────────
+    // Lakhimu Tau (6 children: Namit, Deept, Preeti, 3 girls)
+    { id: "lakhimu-namit", name: "Namit", generation: 5, branch: "rauti-ram", gender: "M", tag: "Boy", parentId: "lmp", childrenIds: [] },
+    { id: "lakhimu-deept", name: "Deept", generation: 5, branch: "rauti-ram", gender: "F", tag: "Girl", parentId: "lmp", childrenIds: [] },
+    { id: "lakhimu-preeti", name: "Preeti", generation: 5, branch: "rauti-ram", gender: "F", tag: "Girl", parentId: "lmp", childrenIds: [] },
+    {
+      id: "lakhimu-g1",
+      name: "Daughter (1)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "lmp",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+    {
+      id: "lakhimu-g2",
+      name: "Daughter (2)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "lmp",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+    {
+      id: "lakhimu-g3",
+      name: "Daughter (3)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "lmp",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+
+    // Anil (2 children: Atul, 1 girl)
+    { id: "anil-atul", name: "Atul", generation: 5, branch: "rauti-ram", gender: "M", tag: "Boy", parentId: "anil", childrenIds: [] },
+    {
+      id: "anil-daughter",
+      name: "Daughter",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "anil",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+
+    // Gappu (3 girls)
+    {
+      id: "gappu-g1",
+      name: "Daughter (1)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "gappu",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+    {
+      id: "gappu-g2",
+      name: "Daughter (2)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "gappu",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+    {
+      id: "gappu-g3",
+      name: "Daughter (3)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "gappu",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+
+    // Gynesh (3 children: 2 boys, 1 girl)
+    {
+      id: "gynesh-b1",
+      name: "Son (1)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "M",
+      parentId: "ganesh",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+    {
+      id: "gynesh-b2",
+      name: "Son (2)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "M",
+      parentId: "ganesh",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+    {
+      id: "gynesh-g1",
+      name: "Daughter",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "ganesh",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+
+    // Tarun (3 girls)
+    {
+      id: "tarun-g1",
+      name: "Daughter (1)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "tarun",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+    {
+      id: "tarun-g2",
+      name: "Daughter (2)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "tarun",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+    {
+      id: "tarun-g3",
+      name: "Daughter (3)",
+      isUnnamed: true,
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "tarun",
+      childrenIds: [],
+      notes: "Name not yet recorded."
+    },
+
     // ── GENERATION IV — SADA ANAND CHILDREN ───────────────────────
     {
       id: "anand-gen4",
@@ -276,9 +488,24 @@ window.BAJPAI_FAMILY_DATA = {
       generation: 4,
       branch: "rauti-ram",
       gender: "M",
+      role: "Father",
+      spouseId: "sudha-bajpai",
       parentId: "sada-anand",
-      childrenIds: ["keshav-gen5", "krishna", "gauri"],
-      notes: "Son of Sada Anand Bajpai (Rauti Ram branch)."
+      childrenIds: ["srijan", "keshav-gen5", "nimisha"],
+      notes: "Son of Sada Anand Bajpai; married to Sudha Bajpai."
+    },
+    {
+      id: "sudha-bajpai",
+      name: "Sudha Bajpai",
+      generation: 4,
+      branch: "rauti-ram",
+      gender: "F",
+      role: "Mother",
+      isSpouse: true,
+      spouseId: "anand-gen4",
+      parentId: null,
+      childrenIds: ["srijan", "keshav-gen5", "nimisha"],
+      notes: "Wife of Anand Bajpai (Sada Anand branch)."
     },
     {
       id: "sushma-tiwari",
@@ -291,9 +518,46 @@ window.BAJPAI_FAMILY_DATA = {
     },
 
     // ── GENERATION V — SADA ANAND GRANDCHILDREN ───────────────────
-    { id: "keshav-gen5", name: "Keshav", profession: "AI", generation: 5, branch: "rauti-ram", gender: "M", parentId: "anand-gen4", childrenIds: [] },
-    { id: "krishna", name: "Krishna", profession: "HCL", generation: 5, branch: "rauti-ram", gender: "U", parentId: "anand-gen4", childrenIds: [] },
-    { id: "gauri", name: "Gauri", profession: "IAS", generation: 5, branch: "rauti-ram", gender: "F", parentId: "anand-gen4", childrenIds: [] },
+    {
+      id: "srijan",
+      name: "Srijan",
+      nickname: "Krishna",
+      profession: "HCL",
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "M",
+      isCompiler: true,
+      tag: "Compiler",
+      parentId: "anand-gen4",
+      secondParentId: "sudha-bajpai",
+      childrenIds: [],
+      notes: "Son of Anand Bajpai & Sudha Bajpai. Known by nickname Krishna (HCL). Compiler of this digital family tree."
+    },
+    {
+      id: "keshav-gen5",
+      name: "Keshav",
+      profession: "AI",
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "M",
+      parentId: "anand-gen4",
+      secondParentId: "sudha-bajpai",
+      childrenIds: [],
+      notes: "Son of Anand Bajpai & Sudha Bajpai. Works in AI; brother of Srijan and Nimisha."
+    },
+    {
+      id: "nimisha",
+      name: "Nimisha",
+      nickname: "Gauri",
+      profession: "Upcoming IAS",
+      generation: 5,
+      branch: "rauti-ram",
+      gender: "F",
+      parentId: "anand-gen4",
+      secondParentId: "sudha-bajpai",
+      childrenIds: [],
+      notes: "Daughter of Anand Bajpai & Sudha Bajpai. Known by nickname Gauri (Upcoming IAS); sister of Srijan and Keshav."
+    },
     { id: "raghav", name: "Raghav", profession: "Railway", generation: 5, branch: "rauti-ram", gender: "M", parentId: "sushma-tiwari", childrenIds: [] },
 
     // ── GENERATION IV — LAKSHMI BAJPAI CHILDREN ───────────────────
@@ -307,45 +571,6 @@ window.BAJPAI_FAMILY_DATA = {
       deceased: true,
       parentId: "lakshmi",
       childrenIds: []
-    },
-
-    // ── GENERATION IV — ANAND & SUDHA BAJPAI CHILDREN ─────────────
-    {
-      id: "srijan",
-      name: "Srijan",
-      generation: 4,
-      branch: "ramashree",
-      gender: "M",
-      isCompiler: true,
-      tag: "Compiler",
-      parentId: "anand-gen3",
-      secondParentId: "sudha-bajpai",
-      childrenIds: [],
-      notes: "Son of Anand Bajpai & Sudha Bajpai. Compiler of this digital family tree."
-    },
-    {
-      id: "keshav-gen4",
-      name: "Keshav",
-      generation: 4,
-      branch: "ramashree",
-      gender: "M",
-      tag: "Boy",
-      parentId: "anand-gen3",
-      secondParentId: "sudha-bajpai",
-      childrenIds: [],
-      notes: "Son of Anand Bajpai & Sudha Bajpai; brother of Srijan and Nimisha."
-    },
-    {
-      id: "nimisha",
-      name: "Nimisha",
-      generation: 4,
-      branch: "ramashree",
-      gender: "F",
-      tag: "Girl",
-      parentId: "anand-gen3",
-      secondParentId: "sudha-bajpai",
-      childrenIds: [],
-      notes: "Daughter of Anand Bajpai & Sudha Bajpai; sister of Srijan and Keshav."
     },
 
     // ── GENERATION IV — SANTU CHACHA CHILDREN ─────────────────────

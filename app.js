@@ -21,12 +21,12 @@
   ];
 
   // Layout constants (px in world coordinates)
-  const NODE_W = 128;
-  const NODE_W_ROOT = 196;
-  const NODE_W_GEN2 = 168;
-  const SPOUSE_GAP = 32;
-  const SIBLING_GAP = 14;
-  const SUBTREE_GAP = 24;
+  const NODE_W = 122;
+  const NODE_W_ROOT = 194;
+  const NODE_W_GEN2 = 166;
+  const SPOUSE_GAP = 30;
+  const SIBLING_GAP = 10;
+  const SUBTREE_GAP = 20;
   const LEVEL_HEIGHT = 172;
   const TOP_PAD = 64;
   const SIDE_PAD = 56;
@@ -112,6 +112,7 @@
       (person.deceased ? 1 : 0) +
       (person.role ? 1 : 0) +
       (person.isCompiler ? 1 : 0) +
+      (person.status ? 1 : 0) +
       (person.tag && !person.isCompiler ? 1 : 0);
     if (badgeCount > 0) h += badgeCount > 2 ? 34 : 20;
     return h;
@@ -503,6 +504,7 @@
       const badges = [];
       if (p.tag && !p.isCompiler) badges.push({ text: p.tag, cls: "badge-role" });
       if (p.role) badges.push({ text: p.role, cls: "badge-role" });
+      if (p.status) badges.push({ text: p.status, cls: "badge-role" });
       if (p.isCompiler) badges.push({ text: "Compiler", cls: "badge-compiler" });
       if (p.profession) badges.push({ text: p.profession, cls: "badge-profession" });
       if (p.location) badges.push({ text: p.location, cls: "badge-location" });
@@ -685,6 +687,12 @@
         b.textContent = person.tag;
         left.appendChild(b);
       }
+      if (person.status) {
+        const b = document.createElement("span");
+        b.className = "node-badge badge-role";
+        b.textContent = person.status;
+        left.appendChild(b);
+      }
       if (person.isCompiler) {
         const b = document.createElement("span");
         b.className = "node-badge badge-compiler";
@@ -742,7 +750,16 @@
 
       const wrap = document.createElement("div");
       wrap.className = "dir-branch-section";
-      const count = getDescendantIds(sec.id).length + 1 + (sec.branch === "ramashree" ? 1 : 0);
+      const branchIds = [sec.id, ...getDescendantIds(sec.id)];
+      const branchIdSet = new Set(branchIds);
+      const spouseCount = branchIds.reduce((acc, pid) => {
+        const member = peopleById.get(pid);
+        if (member && member.spouseId && !member.isSpouse && !branchIdSet.has(member.spouseId)) {
+          return acc + 1;
+        }
+        return acc;
+      }, 0);
+      const count = branchIds.length + spouseCount;
 
       const header = document.createElement("div");
       header.className = `dir-branch-heading branch-${sec.branch}`;
@@ -815,6 +832,7 @@
     const badges = [];
     if (p.tag && !p.isCompiler) badges.push(`<span class="node-badge badge-role">${escapeHtml(p.tag)}</span>`);
     if (p.role) badges.push(`<span class="node-badge badge-role">${escapeHtml(p.role)}</span>`);
+    if (p.status) badges.push(`<span class="node-badge badge-role">${escapeHtml(p.status)}</span>`);
     if (p.isCompiler) badges.push(`<span class="node-badge badge-compiler">Tree Compiler</span>`);
     if (p.profession) badges.push(`<span class="node-badge badge-profession">${escapeHtml(p.profession)}</span>`);
     if (p.location) badges.push(`<span class="node-badge badge-location">${escapeHtml(p.location)}</span>`);
@@ -826,6 +844,7 @@
     if (p.nickname) details.push([p.isUnnamed ? "Record note" : "Nickname", p.nickname]);
     if (p.location) details.push(["Location", p.location]);
     if (p.profession) details.push(["Profession", p.profession]);
+    if (p.status) details.push(["Status", p.status]);
     if (p.gender === "M" || p.gender === "F") {
       details.push(["Gender", p.gender === "M" ? "Male" : "Female"]);
     }
@@ -1173,6 +1192,7 @@
         p.profession || "",
         p.role || "",
         p.tag || "",
+        p.status || "",
         p.deceased ? "deceased died late remembered" : "",
         DATA.branches[p.branch] ? DATA.branches[p.branch].label : ""
       ]
